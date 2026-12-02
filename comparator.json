@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv180609209.aut_eq_id_of_fixes_le_three",
+    "Arxiv180609209.arxiv_1806_09209",
+    "Arxiv180609209.card_aut_subLE"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

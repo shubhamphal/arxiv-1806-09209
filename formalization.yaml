@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Automorphism Group of the Substructure Ordering of Finite Directed Graphs (Kunos Conjecture, arXiv:1806.09209)"
+  description: >-
+    Unconditional, completely computer-free Lean 4 resolution of Conjecture 4 of
+    Adam Kunos (Order 38 (2021), no. 3, 401-420; arXiv:1806.09209), restated as
+    open in Conjecture 2.1 of Fanni K. Nedenyi and Adam Kunos (Order 41 (2024),
+    no. 2, 485-496; arXiv:2209.05820), with companion AMS LaTeX paper in
+    paper/arxiv_1806_09209.tex. Proves that the automorphism group of the
+    induced-substructure ordering (D, SubLE) of isomorphism types of finite
+    nonempty directed graphs (with loops allowed) is isomorphic to the
+    768-element semidirect product (Z_2^4 x S_4) |><|_alpha Z_2
+    (Arxiv180609209.arxiv_1806_09209), has exact cardinality 768
+    (Arxiv180609209.card_aut_subLE), and satisfies sharp three-level rigidity:
+    every order automorphism fixing all digraphs on at most 3 vertices is the
+    identity (Arxiv180609209.aut_eq_id_of_fixes_le_three, lowering the
+    12-vertex bound of Nedenyi and Kunos to the sharp threshold 3).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["06A06", "05C20", "05C60", "06A07", "20B25"]
+
+sources:
+  - title: "The Automorphism Group of the Substructure Ordering of Finite Directed Graphs"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_1806_09209.tex"
+    relationship: "other"
+    note: "Complete, self-contained, computer-free affirmative proof of Conjecture 4 of Kunos (2021) and Conjecture 2.1 of Nedenyi and Kunos (2024) via sharp three-level rigidity, multiset-decrement rigidity of loopless cluster graphs, pointed cliques, one- and two-apex strictly increasing cluster markers, clique-tagged source cones, and isolated-loopless vertex monotonicity, accompanied by paper/arxiv_1806_09209.tex and paper/arxiv_1806_09209.pdf."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Definability in the substructure ordering of finite directed graphs"
+    authors:
+      - "Adam Kunos"
+    id: "https://doi.org/10.1007/s11083-020-09548-x"
+    type: "article"
+    location: "Order 38 (2021), no. 3, 401-420; arXiv:1806.09209"
+    relationship: "background"
+    note: "Proves that Aut(D; SubLE) is finite (Theorem 3) and poses Conjecture 4 asserting that Aut(D; SubLE) is isomorphic to the 768-element semidirect product (Z_2^4 x S_4) |><|_alpha Z_2 defined by alpha(1)(p, q, r, s, pi) = (q, p, s, r, (BC) pi (BC))."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the automorphism group of the substructure ordering of finite directed graphs"
+    authors:
+      - "Fanni K. Nedenyi"
+      - "Adam Kunos"
+    id: "https://doi.org/10.1007/s11083-023-09642-w"
+    type: "article"
+    location: "Order 41 (2024), no. 2, 485-496; arXiv:2209.05820"
+    relationship: "background"
+    note: "Establishes a 12-level rigidity bound (Proposition 1.1), verifies the predicted 768-element restriction on the first three levels via computer enumeration of the 3,160 digraphs in D_{<=4} (Theorem 1.2), and restates Kunos's Conjecture 4 as open (Conjecture 2.1)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+environment:
+  language: "lean4"
+  language_version: "leanprover/lean4:v4.35.0-rc2"
+  build_command: "lake build"
+  dependencies:
+    - name: "mathlib"
+      url: "https://github.com/leanprover-community/mathlib4"
+      version: "v4.35.0-rc2"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system discovering the computer-free normalization on levels 1-3, the multiset-decrement rigidity of loopless cluster graphs, the cluster-extension decomposition and one-/two-apex markers, the clique-tagged source-cone stabilization, and the isolated-loopless vertex monotonicity endgame, and formalizing the proof in Arxiv180609209.lean with independent referee and comparator verification and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from Conjecture 4 of Kunos (Order 38 (2021), 401-420; arXiv:1806.09209) and Conjecture 2.1 of Nedenyi and Kunos (Order 41 (2024), 485-496; arXiv:2209.05820); formalized in a single 9,115-line module over 6 selective non-deprecated Mathlib imports without sorry, custom axioms, computational reflection, or heartbeat overrides."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered and formalized the proof in Arxiv180609209.lean and authored paper/arxiv_1806_09209.tex."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator against a 94-line pure-Mathlib Challenge.lean across all three exported theorems (zero sorry, zero computational reflection, zero heartbeat overrides, strictly standard axioms propext, Classical.choice, Quot.sound), verbatim statement-fidelity audit against Kunos (2021) Conjecture 4 and Nedenyi-Kunos (2024) Conjecture 2.1, independent exhaustive enumeration of all 6,144 semidirect conjugation and pair-reversal relations and level counts |D_1|=2, |D_2|=10, |D_3|=104, |D_4|=3044, and programmatic verification of all 203 declaration citations and 18 table rows in paper/arxiv_1806_09209.tex."
+
+alignment:
+  namespace: "Arxiv180609209"
+  statements:
+    - source: "Theorem 1.1 (paper/arxiv_1806_09209.tex); affirmative resolution of Conjecture 4 of Kunos (Order 38 (2021), 401-420; arXiv:1806.09209) and Conjecture 2.1 of Nedenyi and Kunos (Order 41 (2024), 485-496)"
+      lean: "Arxiv180609209.arxiv_1806_09209"
+      module: "Arxiv180609209"
+      status: "proved"
+      note: "Proves Nonempty ((SubLE ≃r SubLE) ≃* (N ⋊[alpha] Multiplicative (ZMod 2))), identifying the full automorphism group of the induced-substructure ordering of finite nonempty directed graphs (with loops allowed) with Kunos's 768-element semidirect product."
+    - source: "Corollary 1.2 (paper/arxiv_1806_09209.tex); exact cardinality of Aut(D; SubLE)"
+      lean: "Arxiv180609209.card_aut_subLE"
+      module: "Arxiv180609209"
+      status: "proved"
+      note: "Proves Nat.card (SubLE ≃r SubLE) = 768 without computational decision tactics."
+    - source: "Theorem 1.3 (paper/arxiv_1806_09209.tex); sharp three-level rigidity of (D, SubLE)"
+      lean: "Arxiv180609209.aut_eq_id_of_fixes_le_three"
+      module: "Arxiv180609209"
+      status: "proved"
+      note: "Proves that every order automorphism phi : SubLE ≃r SubLE fixing all isomorphism classes x : D with vertexCount x <= 3 equals RelIso.refl SubLE (lowering the 12-level bound of Nedenyi and Kunos 2024 to the sharp value 3)."
